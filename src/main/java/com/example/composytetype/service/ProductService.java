@@ -5,7 +5,10 @@ import com.example.composytetype.domain.Translation;
 import com.example.composytetype.dto.ProductRequest;
 import com.example.composytetype.dto.ProductResponse;
 import com.example.composytetype.entity.ProductEntity;
+import com.example.composytetype.projection.ProductNativeProjection;
 import com.example.composytetype.repository.ProductRepository;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Slice;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -31,6 +34,10 @@ public class ProductService {
         return repository.findById(id)
             .map(entity -> ProductResponse.from(entity, language))
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Product not found: " + id));
+    }
+
+    public Slice<ProductNativeProjection> findAllNative(Language language, Pageable pageable) {
+        return repository.findAllNative(language.name(), pageable);
     }
 
     public ProductResponse create(ProductRequest request) {

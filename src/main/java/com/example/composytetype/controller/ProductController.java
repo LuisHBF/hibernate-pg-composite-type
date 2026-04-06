@@ -3,7 +3,10 @@ package com.example.composytetype.controller;
 import com.example.composytetype.domain.Language;
 import com.example.composytetype.dto.ProductRequest;
 import com.example.composytetype.dto.ProductResponse;
+import com.example.composytetype.projection.ProductNativeProjection;
 import com.example.composytetype.service.ProductService;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Slice;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -37,6 +40,13 @@ public class ProductController {
             @PathVariable Long id,
             @RequestParam(defaultValue = "PT") Language language) {
         return service.findById(id, language);
+    }
+
+    @GetMapping("/get-all-native-query")
+    public Slice<ProductNativeProjection> findAllNative(
+            @RequestParam(defaultValue = "PT") Language language,
+            Pageable pageable) {
+        return service.findAllNative(language, pageable);
     }
 
     @PostMapping
